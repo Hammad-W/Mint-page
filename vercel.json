@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "name": "vntg-nft-platform",
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "build"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ],
+  "env": {
+    "REACT_APP_SUPABASE_URL": "https://oekdkhqkwjbwstnhdsoj.supabase.co",
+    "REACT_APP_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9la2RraHFrd2pid3N0bmhkc29qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTU3NzcyODEsImV4cCI6MjA3MTM1MzI4MX0.eFon3uUEjBz5xhBbtKNfnLSAoZW5zkSXr1VNZyzqUUs",
+    "REACT_APP_SOLANA_NETWORK": "devnet",
+    "REACT_APP_SOLANA_RPC_URL": "https://api.devnet.solana.com",
+    "GENERATE_SOURCEMAP": "false"
+  }
+}

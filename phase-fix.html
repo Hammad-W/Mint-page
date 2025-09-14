@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Phase Fix</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #1a1a1a; color: white; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .collection { background: #2a2a2a; padding: 20px; margin: 10px 0; border-radius: 8px; }
+        .collection h3 { margin: 0 0 10px 0; color: #4ade80; }
+        .phase-status { font-size: 18px; margin: 10px 0; }
+        .current-phase { color: #fbbf24; font-weight: bold; }
+        .buttons { margin: 15px 0; }
+        .btn { padding: 10px 15px; margin: 5px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .btn-progress { background: #3b82f6; color: white; }
+        .btn-reset { background: #10b981; color: white; }
+        .btn-progress:hover { background: #2563eb; }
+        .btn-reset:hover { background: #059669; }
+        .status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin: 20px 0; }
+        .error { color: #ef4444; }
+        .success { color: #10b981; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚨 Emergency Phase Management</h1>
+        <p>Fix phase progression issues immediately</p>
+        
+        <button onclick="loadStatus()" style="background: #6b7280; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin-bottom: 20px;">
+            🔄 Refresh Status
+        </button>
+        
+        <div id="status"></div>
+        
+        <div id="collections"></div>
+        
+        <div id="message"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5001/api/phase-fix';
+        
+        async function loadStatus() {
+            try {
+                const response = await fetch(`${API_BASE}/status`);
+                const result = await response.json();
+                
+                if (result.success) {
+                    displayCollections(result.data);
+                } else {
+                    showMessage('Failed to load status: ' + result.error, 'error');
+                }
+            } catch (error) {
+                showMessage('Network error: ' + error.message, 'error');
+            }
+        }
+        
+        function displayCollections(collections) {
+            const container = document.getElementById('collections');
+            container.innerHTML = '';
+            
+            collections.forEach(col => {
+                const div = document.createElement('div');
+                div.className = 'collection';
+                div.innerHTML = `
+                    <h3>${col.collection_name.toUpperCase()}</h3>
+                    <div class="phase-status">
+                        Current Phase: <span class="current-phase">${col.current_phase}</span>
+                        ${col.paused ? ' (PAUSED)' : ''}
+                        ${!col.is_active ? ' (INACTIVE)' : ''}
+                    </div>
+                    <div class="buttons">
+                        <button class="btn btn-progress" onclick="progressPhase('${col.collection_name}')">
+                            ▶️ Progress to Next Phase
+                        </button>
+                        <button class="btn btn-reset" onclick="resetPhase('${col.collection_name}')">
+                            🔄 Reset to GTD
+                        </button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+        
+        async function progressPhase(collection) {
+            try {
+                const response = await fetch(`${API_BASE}/progress-phase/${collection}`, {
+                    method: 'POST'
+                });
+                const result = await response.json();
+                
+                if (result.success) {
+                    showMessage(`✅ ${result.message}`, 'success');
+                    loadStatus(); // Refresh
+                } else {
+                    showMessage('❌ ' + result.error, 'error');
+                }
+            } catch (error) {
+                showMessage('❌ Network error: ' + error.message, 'error');
+            }
+        }
+        
+        async function resetPhase(collection) {
+            if (!confirm(`Reset ${collection} to GTD phase?`)) return;
+            
+            try {
+                const response = await fetch(`${API_BASE}/reset-phase/${collection}`, {
+                    method: 'POST'
+                });
+                const result = await response.json();
+                
+                if (result.success) {
+                    showMessage(`✅ ${result.message}`, 'success');
+                    loadStatus(); // Refresh
+                } else {
+                    showMessage('❌ ' + result.error, 'error');
+                }
+            } catch (error) {
+                showMessage('❌ Network error: ' + error.message, 'error');
+            }
+        }
+        
+        function showMessage(text, type) {
+            const div = document.getElementById('message');
+            div.innerHTML = `<div class="${type}" style="margin: 15px 0; padding: 10px; border-radius: 5px; background: ${type === 'success' ? '#065f46' : '#7f1d1d'};">${text}</div>`;
+            setTimeout(() => div.innerHTML = '', 5000);
+        }
+        
+        // Load status on page load
+        loadStatus();
+    </script>
+</body>
+</html>

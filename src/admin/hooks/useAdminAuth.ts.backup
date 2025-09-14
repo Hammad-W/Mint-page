@@ -1,0 +1,432 @@
+// admin/hooks/useAdminAuth.ts - Enterprise Authentication Hook
+import { useState, useEffect, useCallback } from 'react';
+import { useWallet } from '@solana/wallet-adapter-react';
+import { 
+  // ADMIN_WALLETS, 
+  SECURITY_CONFIG, 
+  AdminWallet, 
+  AdminSession,
+  SecurityEvent,
+  checkPermission,
+  isAdminWallet,
+  // getWalletRole 
+} from '../config/security';
+import { supabase } from '../../lib/supabase';
+
+interface AuthState {
+  isAuthenticated: boolean;
+  isLoading: boolean;
+  adminWallet: AdminWallet | null;
+  session: AdminSession | null;
+  error: string | null;
+  failedAttempts: number;
+  isLocked: boolean;
+  lockoutTime: number | null;
+}
+
+interface AuthActions {
+  login: (pin?: string) => Promise<boolean>;
+  logout: () => void;
+  validateSession: () => boolean;
+  checkPermission: (action: string, resource: string) => boolean;
+  refreshSession: () => void;
+  clearError: () => void;
+  logSecurityEvent: (event: Partial<SecurityEvent>) => void;
+}
+
+const SESSION_STORAGE_KEY = 'vntg_admin_session';
+
+export const useAdminAuth = (): AuthState & AuthActions => {
+  const { publicKey, connected, disconnect } = useWallet();
+  
+  const [state, setState] = useState<AuthState>({
+    isAuthenticated: false,
+    isLoading: true,
+    adminWallet: null,
+    session: null,
+    error: null,
+    failedAttempts: 0,
+    isLocked: false,
+    lockoutTime: null
+  });
+
+  // Encryption utilities (simplified for demo - use proper crypto in production)
+  const encryptSession = (session: AdminSession): string => {
+    return btoa(JSON.stringify(session));
+  };
+
+  const decryptSession = (encrypted: string): AdminSession | null => {
+    try {
+      return JSON.parse(atob(encrypted));
+    } catch {
+      return null;
+    }
+  };
+
+  // Security event logging
+  const logSecurityEvent = useCallback((event: Partial<SecurityEvent>) => {
+    const securityEvent: SecurityEvent = {
+      id: Math.random().toString(36).substring(7),
+      timestamp: Date.now(),
+      wallet: publicKey?.toBase58() || 'unknown',
+      severity: 'medium',
+      resolved: false,
+      ...event
+    } as SecurityEvent;
+
+    console.log('🔒 Security Event:', securityEvent);
+    
+    // Store in Supabase for audit trail (async without await to avoid blocking)
+    // COMMENTED OUT: security_events table doesn't exist
+    /*
+    supabase
+      .from('security_events')
+      .insert({
+        event_id: securityEvent.id,
+        timestamp: new Date(securityEvent.timestamp).toISOString(),
+        wallet: securityEvent.wallet,
+        type: securityEvent.type,
+        severity: securityEvent.severity,
+        details: securityEvent.details,
+        resolved: securityEvent.resolved
+      })
+      .then(({ error }) => {
+        if (error) {
+          console.error('Error logging security event:', error);
+        }
+      });
+    */
+  }, [publicKey]);
+
+  // Check if wallet is locked due to failed attempts
+  const checkLockoutStatus = useCallback(async () => {
+    try {
+      // Use localStorage instead of database for lockout management
+      const lockoutTime = localStorage.getItem('vntg_lockout_time');
+      const failedAttempts = parseInt(localStorage.getItem('vntg_failed_attempts') || '0');
+      
+      if (lockoutTime) {
+        const lockoutTimestamp = parseInt(lockoutTime);
+        const now = Date.now();
+        const lockoutDuration = 15 * 60 * 1000; // 15 minutes
+        
+        if (now < lockoutTimestamp + lockoutDuration) {
+          setState(prev => ({
+            ...prev,
+            isLocked: true,
+            lockoutTime: lockoutTimestamp + lockoutDuration,
+            failedAttempts
+          }));
+          return true;
+        } else {
+          // Lockout expired, clear it
+          localStorage.removeItem('vntg_lockout_time');
+          localStorage.removeItem('vntg_failed_attempts');
+        }
+      }
+      
+      setState(prev => ({
+        ...prev,
+        isLocked: false,
+        lockoutTime: null,
+        failedAttempts
+      }));
+      return false;
+    } catch (error) {
+      console.error('Error checking lockout status:', error);
+      return false;
+    }
+  }, []);
+
+  // Validate existing session
+  const validateSession = useCallback((): boolean => {
+    const encrypted = sessionStorage.getItem(SESSION_STORAGE_KEY);
+    if (!encrypted) return false;
+
+    const session = decryptSession(encrypted);
+    if (!session) return false;
+
+    const now = Date.now();
+    
+    // Check if session expired
+    if (now > session.expiresAt) {
+      sessionStorage.removeItem(SESSION_STORAGE_KEY);
+      logSecurityEvent({
+        type: 'logout',
+        details: { reason: 'session_expired' },
+        severity: 'low'
+      });
+      return false;
+    }
+
+    // Check if session idle timeout exceeded
+    const idleTimeout = SECURITY_CONFIG.sessionSecurity.idleTimeout;
+    if (now - session.lastActivity > idleTimeout) {
+      sessionStorage.removeItem(SESSION_STORAGE_KEY);
+      logSecurityEvent({
+        type: 'logout',
+        details: { reason: 'idle_timeout' },
+        severity: 'medium'
+      });
+      return false;
+    }
+
+    // Update last activity
+    session.lastActivity = now;
+    sessionStorage.setItem(SESSION_STORAGE_KEY, encryptSession(session));
+
+    return true;
+  }, [logSecurityEvent]);
+
+  // Authentication function
+  const login = useCallback(async (pin?: string): Promise<boolean> => {
+    if (!connected || !publicKey) {
+      setState(prev => ({ ...prev, error: 'Wallet not connected' }));
+      return false;
+    }
+
+    // Check lockout status
+    if (await checkLockoutStatus()) {
+      setState(prev => ({ 
+        ...prev, 
+        error: 'Account locked due to failed attempts. Try again later.' 
+      }));
+      return false;
+    }
+
+    const walletAddress = publicKey.toBase58();
+    const adminWallet = isAdminWallet(walletAddress);
+
+    if (!adminWallet) {
+      try {
+        const currentFailedAttempts = parseInt(localStorage.getItem('vntg_failed_attempts') || '0');
+        const failedAttempts = currentFailedAttempts + 1;
+        
+        localStorage.setItem('vntg_failed_attempts', failedAttempts.toString());
+
+        if (failedAttempts >= SECURITY_CONFIG.walletAuth.maxFailedAttempts) {
+          localStorage.setItem('vntg_lockout_time', Date.now().toString());
+        }
+
+        logSecurityEvent({
+          type: 'failed_auth',
+          details: { reason: 'unauthorized_wallet', attempts: failedAttempts },
+          severity: 'high'
+        });
+
+        setState(prev => ({ 
+          ...prev, 
+          error: 'Unauthorized wallet address',
+          failedAttempts
+        }));
+        return false;
+      } catch (error) {
+        console.error('Error updating failed attempts:', error);
+        setState(prev => ({ 
+          ...prev, 
+          error: 'Unauthorized wallet address'
+        }));
+        return false;
+      }
+    }
+
+    // PIN validation (simplified - in production, use proper PIN hashing)
+    if (SECURITY_CONFIG.walletAuth.requirePIN && !pin) {
+      setState(prev => ({ ...prev, error: 'PIN required for authentication' }));
+      return false;
+    }
+
+    // Create session
+    const now = Date.now();
+    const session: AdminSession = {
+      id: Math.random().toString(36).substring(7),
+      walletAddress,
+      role: adminWallet.role,
+      permissions: adminWallet.permissions,
+      createdAt: now,
+      lastActivity: now,
+      expiresAt: now + SECURITY_CONFIG.walletAuth.sessionDuration,
+      isValid: true,
+      ipAddress: 'client-side', // In production, get from server
+      userAgent: navigator.userAgent
+    };
+
+    // Clear failed attempts on successful login
+    try {
+      localStorage.removeItem('vntg_failed_attempts');
+      localStorage.removeItem('vntg_lockout_time');
+    } catch (error) {
+      console.error('Error clearing failed attempts:', error);
+    }
+
+    // Store encrypted session
+    sessionStorage.setItem(SESSION_STORAGE_KEY, encryptSession(session));
+
+    setState({
+      isAuthenticated: true,
+      isLoading: false,
+      adminWallet,
+      session,
+      error: null,
+      failedAttempts: 0,
+      isLocked: false,
+      lockoutTime: null
+    });
+
+    logSecurityEvent({
+      type: 'login',
+      details: { role: adminWallet.role, sessionId: session.id },
+      severity: 'low'
+    });
+
+    return true;
+  }, [connected, publicKey, checkLockoutStatus, logSecurityEvent]);
+
+  // Logout function
+  const logout = useCallback(() => {
+    sessionStorage.removeItem(SESSION_STORAGE_KEY);
+    
+    logSecurityEvent({
+      type: 'logout',
+      details: { reason: 'manual_logout' },
+      severity: 'low'
+    });
+
+    setState({
+      isAuthenticated: false,
+      isLoading: false,
+      adminWallet: null,
+      session: null,
+      error: null,
+      failedAttempts: 0,
+      isLocked: false,
+      lockoutTime: null
+    });
+
+    if (connected) {
+      disconnect();
+    }
+  }, [connected, disconnect, logSecurityEvent]);
+
+  // Permission checking
+  const checkUserPermission = useCallback((action: string, resource: string): boolean => {
+    if (!state.adminWallet || !state.isAuthenticated) return false;
+    return checkPermission(state.adminWallet, action, resource);
+  }, [state.adminWallet, state.isAuthenticated]);
+
+  // Refresh session
+  const refreshSession = useCallback(() => {
+    if (state.session) {
+      const now = Date.now();
+      const updatedSession = {
+        ...state.session,
+        lastActivity: now,
+        expiresAt: now + SECURITY_CONFIG.walletAuth.sessionDuration
+      };
+      
+      sessionStorage.setItem(SESSION_STORAGE_KEY, encryptSession(updatedSession));
+      setState(prev => ({ ...prev, session: updatedSession }));
+    }
+  }, [state.session]);
+
+  // Clear error
+  const clearError = useCallback(() => {
+    setState(prev => ({ ...prev, error: null }));
+  }, []);
+
+  // Initialize auth state
+  useEffect(() => {
+    const initializeAuth = async () => {
+      setState(prev => ({ ...prev, isLoading: true }));
+      
+      if (!connected || !publicKey) {
+        setState(prev => ({ 
+          ...prev, 
+          isLoading: false, 
+          isAuthenticated: false,
+          adminWallet: null,
+          session: null
+        }));
+        return;
+      }
+
+      // Check lockout status
+      checkLockoutStatus();
+
+      // Check for existing valid session
+      if (validateSession()) {
+        const encrypted = sessionStorage.getItem(SESSION_STORAGE_KEY);
+        const session = encrypted ? decryptSession(encrypted) : null;
+        const adminWallet = session ? isAdminWallet(session.walletAddress) : null;
+
+        if (session && adminWallet) {
+          setState({
+            isAuthenticated: true,
+            isLoading: false,
+            adminWallet,
+            session,
+            error: null,
+            failedAttempts: 0,
+            isLocked: false,
+            lockoutTime: null
+          });
+          return;
+        }
+      }
+
+      setState(prev => ({ ...prev, isLoading: false }));
+    };
+
+    initializeAuth();
+  }, [connected, publicKey, validateSession, checkLockoutStatus]);
+
+  // Auto-logout on idle - FIXED: Use activity-based validation instead of polling
+  useEffect(() => {
+    if (!state.isAuthenticated) return;
+
+    const handleUserActivity = () => {
+      if (!validateSession()) {
+        logout();
+      }
+    };
+
+    // Check session on user activity instead of constant polling
+    const events = ['mousedown', 'mousemove', 'keypress', 'scroll', 'touchstart'];
+    
+    // Initial validation
+    if (!validateSession()) {
+      logout();
+      return;
+    }
+
+    // Add activity listeners
+    events.forEach(event => {
+      document.addEventListener(event, handleUserActivity, { passive: true });
+    });
+
+    // Fallback: Check once every 10 minutes instead of every minute
+    const timeout = setTimeout(() => {
+      if (!validateSession()) {
+        logout();
+      }
+    }, 10 * 60000);
+
+    return () => {
+      events.forEach(event => {
+        document.removeEventListener(event, handleUserActivity);
+      });
+      clearTimeout(timeout);
+    };
+  }, [state.isAuthenticated, validateSession, logout]);
+
+  return {
+    ...state,
+    login,
+    logout,
+    validateSession,
+    checkPermission: checkUserPermission,
+    refreshSession,
+    clearError,
+    logSecurityEvent
+  };
+};

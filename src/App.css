@@ -1,0 +1,2520 @@
+/* frontend/src/App.css - VNTG Modern Financial Trust Theme */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import Inter font family */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* MODERN FINANCIAL TRUST COLOR PALETTE */
+:root {
+  /* Primary Backgrounds */
+  --color-bg-primary: #0a0d17;
+  --color-bg-secondary: #1a1f2e;
+  --color-bg-surface: #242938;
+  
+  /* Accent Colors */
+  --color-primary-blue: #2563eb;
+  --color-primary-blue-hover: #1d4ed8;
+  --color-success-green: #10b981;
+  --color-warning-orange: #f59e0b;
+  --color-error-red: #ef4444;
+  
+  /* Text Colors */
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #94a3b8;
+  
+  /* Typography */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  
+  /* Effects */
+  --border-radius-card: 16px;
+  --border-radius-button: 12px;
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow-glow-blue: 0 0 20px rgba(37, 99, 235, 0.15);
+  --shadow-glow-green: 0 0 20px rgba(16, 185, 129, 0.15);
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.3);
+  --shadow-card-hover: 0 8px 32px rgba(37, 99, 235, 0.2);
+}
+
+/* GLOBAL BODY STYLING */
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* TYPOGRAPHY SYSTEM */
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-text-primary);
+  letter-spacing: -0.025em;
+}
+
+h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-text-primary);
+  letter-spacing: -0.025em;
+}
+
+p, span, div {
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+/* MAIN APP CONTAINER */
+.App {
+  background: var(--color-bg-primary);
+  min-height: 100vh;
+  font-family: var(--font-family);
+}
+
+/* NAVIGATION BAR STYLING */
+nav, .navigation {
+  background: rgba(26, 31, 46, 0.95) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-bottom: 1px solid rgba(37, 99, 235, 0.1) !important;
+  transition: var(--transition-smooth) !important;
+}
+
+.navigation .logo {
+  font-weight: 700 !important;
+  color: var(--color-text-primary) !important;
+  font-size: 1.5rem !important;
+  letter-spacing: 0.5px !important;
+}
+
+.navigation a {
+  font-weight: 500 !important;
+  color: var(--color-text-secondary) !important;
+  transition: var(--transition-smooth) !important;
+}
+
+.navigation a:hover {
+  color: var(--color-primary-blue) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* COLLECTION CARDS STYLING */
+.collection-card,
+.collection-info-card,
+.nft-showcase {
+  background: linear-gradient(145deg, var(--color-bg-secondary) 0%, var(--color-bg-surface) 100%) !important;
+  border: 1px solid rgba(37, 99, 235, 0.2) !important;
+  border-radius: var(--border-radius-card) !important;
+  padding: 24px !important;
+  box-shadow: var(--shadow-card) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  transition: var(--transition-smooth) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.collection-card:hover,
+.collection-info-card:hover,
+.nft-showcase:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: var(--shadow-card-hover) !important;
+  border-color: rgba(37, 99, 235, 0.4) !important;
+}
+
+/* Collection titles styling */
+.collection-title,
+.collection-name,
+h1.collection-heading,
+h2.collection-heading,
+h3.collection-heading {
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  color: var(--color-text-primary) !important;
+  letter-spacing: 0.5px !important;
+  text-transform: uppercase !important;
+  margin-bottom: 8px !important;
+}
+
+.collection-description,
+.collection-text {
+  font-size: 0.875rem !important;
+  color: var(--color-text-muted) !important;
+  line-height: 1.5 !important;
+  margin-bottom: 16px !important;
+}
+
+/* PHASE CARDS STYLING */
+.phase-card {
+  border-radius: var(--border-radius-button) !important;
+  padding: 16px 20px !important;
+  margin-bottom: 16px !important;
+  transition: var(--transition-smooth) !important;
+  backdrop-filter: blur(5px) !important;
+  -webkit-backdrop-filter: blur(5px) !important;
+}
+
+/* GTD Phase - Active Green */
+.phase-card.gtd-active,
+.phase-card[class*="gtd"][class*="active"] {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%) !important;
+  border: 1px solid rgba(16, 185, 129, 0.3) !important;
+  box-shadow: var(--shadow-glow-green) !important;
+}
+
+/* FCFS Phase - Upcoming Blue */
+.phase-card.fcfs,
+.phase-card[class*="fcfs"] {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(37, 99, 235, 0.05) 100%) !important;
+  border: 1px solid rgba(37, 99, 235, 0.3) !important;
+  box-shadow: var(--shadow-glow-blue) !important;
+}
+
+/* PUBLIC Phase - Upcoming Gray */
+.phase-card.public,
+.phase-card[class*="public"] {
+  background: linear-gradient(135deg, rgba(148, 163, 184, 0.1) 0%, rgba(148, 163, 184, 0.05) 100%) !important;
+  border: 1px solid rgba(148, 163, 184, 0.2) !important;
+  box-shadow: 0 0 20px rgba(148, 163, 184, 0.1) !important;
+}
+
+.phase-title {
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+  color: var(--color-text-primary) !important;
+  margin-bottom: 4px !important;
+}
+
+.phase-status {
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+}
+
+/* BUTTON STYLING */
+.btn-primary,
+button.primary,
+.mint-button {
+  background: linear-gradient(135deg, var(--color-primary-blue) 0%, var(--color-primary-blue-hover) 100%) !important;
+  color: var(--color-text-primary) !important;
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+  padding: 16px 32px !important;
+  border-radius: var(--border-radius-button) !important;
+  border: none !important;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3) !important;
+  transition: var(--transition-smooth) !important;
+  cursor: pointer !important;
+  letter-spacing: 0.5px !important;
+}
+
+.btn-primary:hover,
+button.primary:hover,
+.mint-button:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 24px rgba(37, 99, 235, 0.4) !important;
+}
+
+.btn-secondary,
+button.secondary,
+.view-collection-button {
+  background: rgba(37, 99, 235, 0.1) !important;
+  border: 1px solid rgba(37, 99, 235, 0.3) !important;
+  color: var(--color-primary-blue) !important;
+  font-weight: 500 !important;
+  padding: 12px 24px !important;
+  border-radius: 10px !important;
+  backdrop-filter: blur(5px) !important;
+  -webkit-backdrop-filter: blur(5px) !important;
+  transition: var(--transition-smooth) !important;
+  cursor: pointer !important;
+}
+
+.btn-secondary:hover,
+button.secondary:hover,
+.view-collection-button:hover {
+  background: rgba(37, 99, 235, 0.2) !important;
+  border-color: rgba(37, 99, 235, 0.5) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* WALLET BUTTON STYLING */
+.wallet-adapter-button {
+  background: linear-gradient(135deg, var(--color-primary-blue) 0%, var(--color-primary-blue-hover) 100%) !important;
+  color: var(--color-text-primary) !important;
+  font-weight: 600 !important;
+  border-radius: var(--border-radius-button) !important;
+  border: none !important;
+  transition: var(--transition-smooth) !important;
+  font-family: var(--font-family) !important;
+}
+
+.wallet-adapter-button:not([disabled]):hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 24px rgba(37, 99, 235, 0.4) !important;
+}
+
+.wallet-adapter-button[disabled] {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+}
+
+/* STATS SECTIONS STYLING */
+.stats-card,
+.stat-card,
+.stats-container > div {
+  background: rgba(36, 41, 56, 0.8) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: var(--border-radius-button) !important;
+  padding: 16px !important;
+  backdrop-filter: blur(5px) !important;
+  -webkit-backdrop-filter: blur(5px) !important;
+  transition: var(--transition-smooth) !important;
+}
+
+.stat-value {
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  color: var(--color-text-primary) !important;
+  margin-bottom: 4px !important;
+}
+
+.stat-label {
+  font-size: 0.875rem !important;
+  color: var(--color-text-muted) !important;
+  font-weight: 500 !important;
+}
+
+/* CLEAN PHASE INTERFACE STYLING */
+.clean-phase-interface {
+  background: var(--color-bg-secondary) !important;
+  border-radius: var(--border-radius-card) !important;
+  padding: 32px !important;
+  margin: 24px 0 !important;
+  border: 1px solid rgba(37, 99, 235, 0.2) !important;
+}
+
+.phase-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
+  gap: 20px !important;
+  margin-top: 24px !important;
+}
+
+.phase-countdown {
+  font-family: 'Courier New', monospace !important;
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  color: var(--color-text-primary) !important;
+  text-align: center !important;
+  background: rgba(0, 0, 0, 0.3) !important;
+  padding: 12px !important;
+  border-radius: 8px !important;
+  margin: 12px 0 !important;
+}
+
+/* SUPPLY INFORMATION STYLING */
+.supply-info {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin: 16px 0 !important;
+  font-size: 0.875rem !important;
+}
+
+.supply-info .supply-text {
+  color: var(--color-text-secondary) !important;
+}
+
+.supply-info .supply-number {
+  color: var(--color-text-primary) !important;
+  font-weight: 600 !important;
+}
+
+/* PROGRESS BAR STYLING */
+.progress-bar {
+  width: 100% !important;
+  height: 8px !important;
+  background: rgba(148, 163, 184, 0.2) !important;
+  border-radius: 4px !important;
+  overflow: hidden !important;
+  margin: 8px 0 !important;
+}
+
+.progress-fill {
+  height: 100% !important;
+  background: linear-gradient(90deg, var(--color-primary-blue) 0%, var(--color-success-green) 100%) !important;
+  transition: width 0.3s ease !important;
+  border-radius: 4px !important;
+}
+
+/* SCROLLBAR STYLING - Modern Financial Theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(37, 99, 235, 0.6);
+  border-radius: 4px;
+  transition: var(--transition-smooth);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(37, 99, 235, 0.8);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--color-bg-secondary);
+}
+
+/* Animation utilities */
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Glass morphism effect */
+.glass {
+  @apply bg-white/10 backdrop-blur-md border border-white/20;
+}
+
+.glass-dark {
+  @apply bg-black/20 backdrop-blur-md border border-white/10;
+}
+
+/* Gradient text */
+.gradient-text {
+  @apply bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent;
+}
+
+/* Custom focus styles */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 focus:ring-offset-gray-900;
+}
+
+/* Loading spinner */
+.spinner {
+  border: 2px solid #f3f3f3;
+  border-top: 2px solid #8B5CF6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Toast animations */
+.toast-enter {
+  transform: translateX(100%);
+  opacity: 0;
+}
+
+.toast-enter-active {
+  transform: translateX(0);
+  opacity: 1;
+  transition: transform 300ms ease-out, opacity 300ms ease-out;
+}
+
+.toast-exit {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.toast-exit-active {
+  transform: translateX(100%);
+  opacity: 0;
+  transition: transform 300ms ease-in, opacity 300ms ease-in;
+}
+
+/* Responsive design helpers */
+@media (max-width: 640px) {
+  .wallet-adapter-button {
+    @apply text-sm px-3 py-2;
+  }
+}
+/* Disconnect Button Hover Effect */
+.disconnect-btn {
+  background-color: #9333ea !important;
+  border-color: #9333ea !important;
+  transition: all 0.2s ease !important;
+}
+
+.disconnect-btn:hover {
+  background-color: #dc2626 !important;
+  border-color: #dc2626 !important;
+}
+
+.disconnect-btn:not(:disabled):hover {
+  background-color: #dc2626 !important;
+  border-color: #dc2626 !important;
+}
+
+/* Override wallet adapter styles */
+button.wallet-adapter-button.disconnect-btn {
+  background-color: #9333ea !important;
+}
+
+button.wallet-adapter-button.disconnect-btn:hover {
+  background-color: #dc2626 !important;
+}
+
+button.wallet-adapter-button.disconnect-btn:not(:disabled):hover {
+  background-color: #dc2626 !important;
+  border-color: #dc2626 !important;
+}
+
+/* Disconnect Button Wrapper Hover */
+.disconnect-wrapper:hover button {
+  background-color: #dc2626 !important;
+  border-color: #dc2626 !important;
+}
+.disconnect-wrapper button {
+  transition: all 0.2s ease !important;
+}
+/* Custom component styles */
+.nft-card {
+  @apply bg-gradient-to-br from-purple-900/20 to-blue-900/20 backdrop-blur-sm border border-purple-500/20 rounded-xl p-6 transition-all duration-300 hover:border-purple-500/40 hover:shadow-nft;
+}
+
+.tier-card {
+  @apply bg-black/30 backdrop-blur-sm border border-gray-700/50 rounded-xl p-6 transition-all duration-300 hover:border-gray-600/50 hover:bg-black/40;
+}
+
+.tier-card.active {
+  @apply bg-gradient-to-br from-purple-900/30 to-blue-900/30 border-purple-500/50 shadow-nft;
+}
+
+.mint-button {
+  @apply bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-200 transform hover:scale-105 focus-ring;
+}
+
+.mint-button:disabled {
+  @apply from-gray-600 to-gray-700 cursor-not-allowed transform-none;
+}
+
+/* Progress bar animation */
+.progress-bar{
+  @apply bg-gradient-to-r from-purple-500 to-pink-500 h-full rounded-full transition-all duration-1000 ease-out;
+}
+
+/* Admin panel styles */
+.admin-panel {
+  @apply bg-black/40 backdrop-blur-md border border-gray-700/50 rounded-xl p-6;
+}
+
+.admin-button {
+  @apply bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200;
+}
+
+.admin-button.primary {
+  @apply bg-purple-600 hover:bg-purple-700;
+}
+
+.admin-button.danger {
+  @apply bg-red-600 hover:bg-red-700;
+}
+
+.admin-button.success {
+  @apply bg-green-600 hover:bg-green-700;
+}
+
+/* Form styles */
+.form-input {
+  @apply bg-black/30 border border-gray-600/50 rounded-lg px-4 py-2 text-white placeholder-gray-400 focus:border-purple-500/50 focus:ring-1 focus:ring-purple-500/50 focus:outline-none transition-colors;
+}
+
+.form-label {
+  @apply block text-sm font-medium text-gray-300 mb-2;
+}
+
+.form-group {
+  @apply mb-4;
+}
+
+/* Dashboard styles */
+.dashboard-card {
+  @apply bg-black/30 backdrop-blur-sm border border-gray-700/50 rounded-xl p-6 hover:border-gray-600/50 transition-all duration-300;
+}
+
+.stat-card {
+  @apply bg-gradient-to-br from-purple-900/20 to-blue-900/20 backdrop-blur-sm border border-purple-500/20 rounded-xl p-6;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .nft-card {
+    @apply p-4;
+  }
+  
+  .tier-card {
+    @apply p-4;
+  }
+  
+  .admin-panel {
+    @apply p-4;
+  }
+  
+  .dashboard-card {
+    @apply p-4;
+  }
+}
+
+/* Animation for minting process */
+@keyframes mint-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 20px rgba(139, 92, 246, 0);
+  }
+}
+
+.mint-pulse {
+  animate: mint-pulse 2s infinite;
+}
+
+/* Success animation */
+@keyframes success-bounce {
+  0%, 20%, 53%, 80%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  40%, 43% {
+    transform: translate3d(0, -10px, 0);
+  }
+  70% {
+    transform: translate3d(0, -5px, 0);
+  }
+  90% {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+.success-bounce {
+  animation: success-bounce 1.5s;
+}
+
+/* Professional NFT Marketplace Styling */
+
+/* Collection Page Background - Match Home Page Gradient */
+.collection-page {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+}
+
+/* Glass Morphism Cards */
+.collection-info-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.collection-info-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+/* Phase Interface Enhancement */
+.phase-interface-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.phase-card-active {
+  background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+  border-radius: 16px;
+  padding: 2rem;
+  color: white;
+  box-shadow: 0 15px 35px rgba(72, 187, 120, 0.3);
+  margin-bottom: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.phase-card-active:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 45px rgba(72, 187, 120, 0.4);
+}
+
+.phase-card-upcoming {
+  background: linear-gradient(135deg, #a0aec0 0%, #718096 100%);
+  border-radius: 16px;
+  padding: 1.5rem;
+  color: white;
+  opacity: 0.8;
+  margin-bottom: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.phase-card-ended {
+  background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+  border-radius: 16px;
+  padding: 1.5rem;
+  color: white;
+  opacity: 0.6;
+  margin-bottom: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Collection Title Styling */
+.collection-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Enhanced Button Styles (NOT wallet buttons) */
+.mint-button-enhanced {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.mint-button-enhanced:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.mint-button-enhanced:disabled {
+  background: linear-gradient(135deg, #a0aec0 0%, #718096 100%);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 4px 15px rgba(160, 174, 192, 0.2);
+}
+
+/* Phase Interface mint buttons - override CleanPhaseInterface styling */
+.phase-interface-card .bg-white\/20 {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  border: none !important;
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3) !important;
+  transition: all 0.3s ease !important;
+}
+
+.phase-interface-card .bg-white\/20:hover:not(:disabled) {
+  background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4) !important;
+}
+
+.back-button-enhanced {
+  background: rgba(255, 255, 255, 0.9);
+  color: #4a5568;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.back-button-enhanced:hover {
+  background: rgba(255, 255, 255, 1);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Collection Stats Enhancement */
+.collection-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.stat-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Phase Price Display Enhancement */
+.phase-pricing-card {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  border: 2px solid rgba(102, 126, 234, 0.2);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-top: 1rem;
+  backdrop-filter: blur(10px);
+}
+
+.phase-price-main {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 1rem 0;
+  color: #2d3748;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Alert Messages Enhancement */
+.alert-success {
+  background: linear-gradient(135deg, rgba(72, 187, 120, 0.1) 0%, rgba(56, 161, 105, 0.1) 100%);
+  border: 2px solid rgba(72, 187, 120, 0.3);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1rem;
+  backdrop-filter: blur(10px);
+  color: #22543d;
+}
+
+.alert-error {
+  background: linear-gradient(135deg, rgba(245, 101, 101, 0.1) 0%, rgba(229, 62, 62, 0.1) 100%);
+  border: 2px solid rgba(245, 101, 101, 0.3);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1rem;
+  backdrop-filter: blur(10px);
+  color: #742a2a;
+}
+
+/* Typography Enhancements */
+.heading-xl { 
+  font-size: 2.5rem; 
+  font-weight: 700; 
+  line-height: 1.2; 
+  color: #2d3748;
+}
+
+.heading-lg { 
+  font-size: 2rem; 
+  font-weight: 600; 
+  line-height: 1.3; 
+  color: #2d3748;
+}
+
+.heading-md { 
+  font-size: 1.5rem; 
+  font-weight: 600; 
+  line-height: 1.4; 
+  color: #2d3748;
+}
+
+.body-lg { 
+  font-size: 1.125rem; 
+  line-height: 1.6; 
+  color: #4a5568;
+}
+
+.body-md { 
+  font-size: 1rem; 
+  line-height: 1.6; 
+  color: #4a5568;
+}
+
+.text-muted { 
+  color: #718096; 
+}
+
+/* FINAL PROFESSIONAL STYLING IMPROVEMENTS */
+
+/* Enhanced Main Layout - Visual Only - MATCHES HOME PAGE */
+.collection-page {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #8B5CF6 100%);
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+/* Layout Grid */
+.collection-layout {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 450px;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* Mobile responsive layout */
+@media (max-width: 1024px) {
+  .collection-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    max-width: 800px;
+  }
+}
+
+/* Enhanced NFT Showcase Card - Visual Only */
+.collection-info-card {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(25px);
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.collection-info-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+  border-radius: 24px;
+  pointer-events: none;
+}
+
+/* Enhanced Phase Interface Card - Visual Only */
+.phase-interface-card {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(25px);
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+}
+
+.phase-interface-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+  border-radius: 24px;
+  pointer-events: none;
+}
+
+/* Enhanced Collection Title - Visual Only */
+.collection-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: transparent;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 1;
+}
+
+/* Enhanced Typography Hierarchy - Visual Only */
+.heading-xl { 
+  font-size: 2.5rem; 
+  font-weight: 700; 
+  line-height: 1.2; 
+  color: #2d3748;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.heading-lg { 
+  font-size: 2rem; 
+  font-weight: 600; 
+  line-height: 1.3; 
+  color: #2d3748;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.heading-md { 
+  font-size: 1.5rem; 
+  font-weight: 600; 
+  line-height: 1.4; 
+  color: #2d3748;
+  position: relative;
+  z-index: 1;
+}
+
+.body-lg { 
+  font-size: 1.125rem; 
+  line-height: 1.6; 
+  color: #4a5568;
+  position: relative;
+  z-index: 1;
+}
+
+/* HIGH CONTRAST TEXT FIXES - CRITICAL FOR READABILITY */
+
+/* Override any low contrast text on gradient backgrounds */
+.collection-page p,
+.collection-page span:not(.stat-value):not(.stat-label),
+.collection-page div:not(.collection-info-card):not(.phase-interface-card) {
+  color: #2d3748 !important;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+/* Ensure all text in cards has high contrast */
+.collection-info-card *,
+.phase-interface-card * {
+  color: #2d3748;
+}
+
+.collection-info-card .stat-label,
+.collection-info-card .body-lg {
+  color: #4a5568 !important;
+}
+
+/* Phase card text override for proper contrast */
+.phase-card-active *,
+.phase-card-upcoming *,
+.phase-card-ended * {
+  color: white !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Ensure countdown and status text is visible */
+.text-gray-600,
+.text-gray-700,
+.text-gray-800 {
+  color: #2d3748 !important;
+  font-weight: 600;
+}
+
+/* Enhanced Phase Cards - Visual Only */
+.phase-card-active {
+  background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+  border-radius: 20px;
+  padding: 2rem;
+  color: white;
+  box-shadow: 
+    0 15px 35px rgba(72, 187, 120, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.phase-card-active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.phase-card-active:hover {
+  transform: translateY(-5px);
+  box-shadow: 
+    0 25px 50px rgba(72, 187, 120, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.phase-card-upcoming {
+  background: linear-gradient(135deg, #a0aec0 0%, #718096 100%);
+  border-radius: 16px;
+  padding: 1.75rem;
+  color: white;
+  opacity: 0.8;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.phase-card-upcoming::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.phase-card-ended {
+  background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+  border-radius: 16px;
+  padding: 1.5rem;
+  color: white;
+  opacity: 0.6;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Enhanced Phase Price Display - Visual Only */
+.phase-price-main {
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin: 1rem 0;
+  color: inherit;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 1;
+}
+
+/* Enhanced Phase Pricing Card - Visual Only */
+.phase-pricing-card {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);
+  border: 2px solid rgba(102, 126, 234, 0.3);
+  border-radius: 20px;
+  padding: 2rem;
+  margin-top: 1.5rem;
+  backdrop-filter: blur(15px);
+  position: relative;
+  overflow: hidden;
+}
+
+.phase-pricing-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Enhanced Alert Messages - Visual Only */
+.alert-success {
+  background: linear-gradient(135deg, rgba(72, 187, 120, 0.15) 0%, rgba(56, 161, 105, 0.15) 100%);
+  border: 2px solid rgba(72, 187, 120, 0.4);
+  border-radius: 16px;
+  padding: 1.25rem 1.75rem;
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(15px);
+  color: #22543d;
+  position: relative;
+  overflow: hidden;
+}
+
+.alert-success::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.alert-error {
+  background: linear-gradient(135deg, rgba(245, 101, 101, 0.15) 0%, rgba(229, 62, 62, 0.15) 100%);
+  border: 2px solid rgba(245, 101, 101, 0.4);
+  border-radius: 16px;
+  padding: 1.25rem 1.75rem;
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(15px);
+  color: #742a2a;
+  position: relative;
+  overflow: hidden;
+}
+
+.alert-error::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Enhanced Collection Stats - Visual Only */
+.collection-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 1.25rem 1rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.stat-label {
+  color: #4a5568;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.stat-value {
+  color: #2d3748;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* NFT Image styling to match home page */
+.nft-image {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  margin-bottom: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.nft-image:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* Description text styling */
+.description-text {
+  color: #ffffff;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+
+.stat-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.stat-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Enhanced Back Button - Visual Only */
+.back-button-enhanced {
+  background: rgba(255, 255, 255, 0.95);
+  color: #4a5568;
+  border: 1px solid rgba(102, 126, 234, 0.2);
+  border-radius: 12px;
+  padding: 0.875rem 1.5rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.back-button-enhanced::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.back-button-enhanced:hover {
+  background: rgba(255, 255, 255, 1);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  border-color: rgba(102, 126, 234, 0.4);
+}
+
+/* Hide Ugly Bottom Sections - Visual Only */
+.bottom-phase-section,
+.bottom-gtd-display,
+.phase-summary-bottom,
+.debug-section,
+.bottom-phase-display,
+.phase-summary-bottom,
+.gtd-bottom-section,
+.bottom-mint-info,
+.phase-bottom-container,
+.ugly-bottom-section,
+.debug-info,
+.deprecated-component {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* PRIME MINT INSPIRED DESIGN SYSTEM */
+
+/* CSS Variables Setup */
+:root {
+  --color-bg-primary: #f8fafc;
+  --color-bg-secondary: #f1f5f9;
+  --color-bg-card: rgba(248, 250, 252, 0.9);
+  --color-accent-blue: #4785ff;
+  --color-secondary-blue: #6366f1;
+  --color-success-green: #10b981;
+  --color-warning-orange: #f59e0b;
+  --color-error-red: #ef4444;
+  --color-purple: #8b5cf6;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #64748b;
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  --border-radius-card: 16px;
+  --border-radius-button: 12px;
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 1. CLEAN BACKGROUND COLOR SYSTEM */
+/* Remove dark navy background that creates outer boundary */
+.collection-page,
+.mint-page,
+.mint-page-container,
+.minting-container {
+  background: transparent !important;
+  min-height: 100vh !important;
+  padding: 2rem !important;
+  color: var(--color-text-primary) !important;
+}
+
+/* Keep collections page with clean background */
+.collections-page,
+.collections-container {
+  background: transparent !important;
+}
+
+/* Set body to clean background */
+body {
+  background: #f8fafc !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--color-text-primary) !important;
+}
+
+/* 2. GLASSMORPHISM CARD DESIGN SYSTEM */
+/* Primary Cards (Collection Cards) */
+.collection-info-card,
+.collection-card,
+.nft-showcase,
+.nft-showcase-section,
+.nft-display-card,
+.nft-card,
+.collection-info {
+  background: linear-gradient(145deg, rgba(30, 32, 64, 0.95) 0%, rgba(45, 47, 90, 0.9) 100%) !important;
+  border: 1px solid rgba(71, 133, 255, 0.15) !important;
+  border-radius: 16px !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  box-shadow: 
+    0 6px 24px rgba(0, 0, 0, 0.25),
+    0 0 15px rgba(71, 133, 255, 0.08) !important;
+  padding: 20px !important;
+  margin-bottom: 1.5rem !important;
+  transition: var(--transition-smooth) !important;
+  max-width: 420px !important;
+}
+
+/* Card Hover Effects */
+.collection-info-card:hover,
+.collection-card:hover,
+.nft-card:hover {
+  transform: translateY(-8px) !important;
+  box-shadow: 
+    0 20px 40px rgba(71, 133, 255, 0.2),
+    0 8px 32px rgba(0, 0, 0, 0.4) !important;
+  border-color: rgba(71, 133, 255, 0.4) !important;
+}
+
+/* Phase Interface Cards */
+.phase-interface,
+.phase-interface-card,
+.phase-container {
+  background: rgba(30, 32, 64, 0.95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 16px !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25) !important;
+  padding: 1.5rem !important;
+  margin-bottom: 1.5rem !important;
+  transition: var(--transition-smooth) !important;
+  max-width: 420px !important;
+}
+
+/* Phase interface titles */
+.phase-interface h2,
+.phase-interface h3,
+.phase-interface-card h2,
+.phase-interface-card h3 {
+  color: var(--color-text-primary) !important;
+  font-family: var(--font-family) !important;
+  font-size: 1.5rem !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+  margin-bottom: 1.5rem !important;
+  text-shadow: 0 0 20px rgba(71, 133, 255, 0.3) !important;
+}
+
+/* 3. INTER TYPOGRAPHY SYSTEM */
+/* Global font family update */
+*,
+*::before,
+*::after {
+  font-family: var(--font-family) !important;
+}
+
+/* Heading Typography */
+h1, h2, h3, h4, h5, h6,
+.collection-title,
+.phase-title {
+  font-family: var(--font-family) !important;
+  color: var(--color-text-primary) !important;
+  margin-bottom: 1rem !important;
+}
+
+/* H1 - Main titles */
+h1,
+.collection-title,
+h1[class*="collection"],
+h1[class*="relic"] {
+  font-size: 3rem !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+  background: linear-gradient(135deg, var(--color-accent-blue), var(--color-purple)) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  text-shadow: 0 0 20px rgba(71, 133, 255, 0.3) !important;
+}
+
+/* H2 - Section headers */
+h2 {
+  font-size: 2rem !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+}
+
+/* H3 - Subsection headers */
+h3 {
+  font-size: 1.5rem !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+}
+
+/* Body text styling */
+p:not(.hero-text), span:not(.hero-text), div:not([class*="button"]):not([class*="btn"]):not(.hero-text) {
+  font-family: var(--font-family) !important;
+  font-size: 1rem !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+  color: var(--color-text-secondary) !important;
+}
+
+/* Hero text override - force white color */
+.hero-text {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Wallet text override - force black color */
+.wallet-text {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+/* Small text */
+small,
+.text-sm {
+  font-size: 0.875rem !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+  color: var(--color-text-muted) !important;
+}
+
+/* Showcase card text with dark theme */
+.collection-info-card h1,
+.collection-info-card h2,
+.collection-info-card h3,
+.collection-info-card h4,
+.collection-info-card h5,
+.collection-info-card h6 {
+  color: var(--color-text-primary) !important;
+  font-family: var(--font-family) !important;
+}
+
+.collection-info-card p,
+.collection-info-card span,
+.collection-info-card div:not([class*="button"]):not([class*="btn"]) {
+  color: var(--color-text-secondary) !important;
+  font-family: var(--font-family) !important;
+}
+
+/* Phase interface card text */
+.phase-interface-card h1,
+.phase-interface-card h2,
+.phase-interface-card h3,
+.phase-interface-card h4,
+.phase-interface-card h5,
+.phase-interface-card h6 {
+  color: var(--color-text-primary) !important;
+  font-family: var(--font-family) !important;
+}
+
+.phase-interface-card p,
+.phase-interface-card span,
+.phase-interface-card div:not([class*="button"]):not([class*="btn"]) {
+  color: var(--color-text-secondary) !important;
+  font-family: var(--font-family) !important;
+}
+
+/* Style existing labels and secondary text */
+.stat-label,
+.phase-label,
+.collection-stat label,
+label {
+  color: #9ca3af !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  margin-bottom: 0.25rem !important;
+}
+
+/* Style existing values and important text */
+.stat-value,
+.phase-price,
+.price-amount,
+.collection-stat-value {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 1.25rem !important;
+}
+
+/* 4. ELECTRIC BLUE GRADIENT BUTTONS */
+/* Primary Button (Mint Button) - Prime Mint Style */
+.mint-button,
+button[class*="mint"]:not([class*="wallet"]):not([class*="connect"]):not([class*="disconnect"]),
+.view-collection-button,
+button[class*="view"]:not([class*="wallet"]),
+.mint-button-enhanced,
+.bg-white\/20:not(.quantity-btn):not(.quantity-button) {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 14px 24px !important;
+  font-family: var(--font-family) !important;
+  font-weight: 600 !important;
+  font-size: 0.95rem !important;
+  letter-spacing: 0.3px !important;
+  color: var(--color-text-primary) !important;
+  box-shadow: 0 3px 12px rgba(16, 185, 129, 0.25) !important;
+  transition: var(--transition-smooth) !important;
+  cursor: pointer !important;
+  width: 100% !important;
+  text-transform: none !important;
+  min-height: 44px !important;
+}
+
+/* Primary button hover effects */
+.mint-button:hover,
+button[class*="mint"]:hover:not([class*="wallet"]):not(:disabled),
+.mint-button-enhanced:hover:not(:disabled),
+.bg-white\/20:hover:not(.quantity-btn):not(.quantity-button):not(:disabled) {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 5px 16px rgba(16, 185, 129, 0.35) !important;
+  background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+}
+
+/* Secondary Buttons (View Collection, Back) */
+.back-button,
+.back-button-enhanced,
+button[class*="back"],
+.secondary-button,
+button[class*="view"][class*="collection"] {
+  background: rgba(71, 133, 255, 0.1) !important;
+  border: 1px solid rgba(71, 133, 255, 0.3) !important;
+  border-radius: 10px !important;
+  padding: 12px 24px !important;
+  font-family: var(--font-family) !important;
+  font-weight: 500 !important;
+  color: var(--color-accent-blue) !important;
+  backdrop-filter: blur(5px) !important;
+  transition: var(--transition-smooth) !important;
+  cursor: pointer !important;
+}
+
+/* Secondary button hover effects */
+.back-button:hover,
+.back-button-enhanced:hover,
+button[class*="back"]:hover,
+.secondary-button:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 24px rgba(71, 133, 255, 0.2) !important;
+  background: rgba(71, 133, 255, 0.2) !important;
+  border-color: rgba(71, 133, 255, 0.5) !important;
+}
+
+/* 5. Description Text */
+.description,
+.collection-description,
+.description-text,
+p[class*="description"] {
+  color: #ffffff !important;
+  font-size: 1rem !important;
+  line-height: 1.6 !important;
+  margin-top: 1rem !important;
+}
+
+/* 6. Phase Interface Enhancement */
+.phase-interface,
+.phase-container,
+.phase-interface-card,
+[class*="phase-interface"] {
+  background: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(20px) !important;
+  border-radius: 24px !important;
+  padding: 2rem !important;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.phase-interface h2,
+.phase-interface h3,
+[class*="phase"] h2,
+[class*="phase"] h3 {
+  color: #2d3748 !important;
+  font-size: 1.5rem !important;
+  font-weight: 600 !important;
+  margin-bottom: 1.5rem !important;
+  text-align: center !important;
+}
+
+/* 5. TIER-BASED PHASE CARD COLORS */
+/* GTD (Active) - Success Green with glow */
+.phase-card-active,
+.phase-active,
+[class*="phase-active"],
+[class*="gtd"][class*="active"],
+.active-phase,
+div:has(.active) {
+  background: linear-gradient(135deg, var(--color-success-green) 0%, #059669 100%) !important;
+  border-radius: 12px !important;
+  padding: 16px !important;
+  color: var(--color-text-primary) !important;
+  margin-bottom: 0.75rem !important;
+  box-shadow: 
+    0 0 15px rgba(16, 185, 129, 0.2),
+    0 4px 16px rgba(0, 0, 0, 0.2) !important;
+  border: 1px solid rgba(16, 185, 129, 0.3) !important;
+  transition: var(--transition-smooth) !important;
+  max-width: 380px !important;
+}
+
+/* GTD text styling */
+.phase-card-active h3,
+.phase-card-active h4,
+.phase-card-active span,
+.phase-card-active p,
+.phase-card-active div,
+.phase-card-active * {
+  color: var(--color-text-primary) !important;
+  font-family: var(--font-family) !important;
+  font-weight: 600 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* GTD price display */
+.phase-card-active .price-display,
+.phase-card-active .phase-price,
+.phase-card-active [class*="price"] {
+  color: var(--color-text-primary) !important;
+  font-size: 1.75rem !important;
+  font-weight: 700 !important;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Consolas, monospace !important;
+}
+
+/* FCFS (Upcoming) - Blue with subtle pulse */
+.phase-card-upcoming,
+.phase-upcoming,
+[class*="phase-upcoming"],
+[class*="fcfs"],
+.upcoming-phase {
+  background: linear-gradient(135deg, var(--color-secondary-blue) 0%, #4f46e5 100%) !important;
+  border-radius: 12px !important;
+  padding: 14px !important;
+  color: var(--color-text-primary) !important;
+  margin-bottom: 0.75rem !important;
+  opacity: 0.9 !important;
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.15) !important;
+  border: 1px solid rgba(99, 102, 241, 0.25) !important;
+  transition: var(--transition-smooth) !important;
+  max-width: 380px !important;
+}
+
+/* FCFS text styling */
+.phase-card-upcoming h3,
+.phase-card-upcoming h4,
+.phase-card-upcoming span,
+.phase-card-upcoming p,
+.phase-card-upcoming div,
+.phase-card-upcoming * {
+  color: var(--color-text-primary) !important;
+  font-family: var(--font-family) !important;
+  font-weight: 600 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* PUBLIC (Upcoming/Ended) - Purple accent */
+[class*="public"],
+.phase-card-ended,
+.phase-ended,
+[class*="phase-ended"] {
+  background: linear-gradient(135deg, var(--color-purple) 0%, #7c3aed 100%) !important;
+  border-radius: 12px !important;
+  padding: 12px !important;
+  color: var(--color-text-primary) !important;
+  margin-bottom: 0.75rem !important;
+  opacity: 0.8 !important;
+  box-shadow: 0 3px 12px rgba(139, 92, 246, 0.15) !important;
+  border: 1px solid rgba(139, 92, 246, 0.2) !important;
+  transition: var(--transition-smooth) !important;
+  max-width: 380px !important;
+}
+
+/* PUBLIC text styling */
+[class*="public"] h3,
+[class*="public"] h4,
+[class*="public"] span,
+[class*="public"] p,
+[class*="public"] div,
+[class*="public"] *,
+.phase-card-ended *,
+.phase-ended * {
+  color: var(--color-text-primary) !important;
+  font-family: var(--font-family) !important;
+  font-weight: 500 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Style existing phase titles - UNIVERSAL */
+.phase-card h3,
+.phase-card h4,
+[class*="phase"] h3,
+[class*="phase"] h4,
+.phase-title {
+  font-size: 1.125rem !important;
+  font-weight: 600 !important;
+  margin-bottom: 0.75rem !important;
+}
+
+/* Style existing price displays - UNIVERSAL */
+.price-display,
+.phase-price,
+.phase-price-main,
+[class*="price"] {
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Consolas, monospace !important;
+}
+
+/* Style existing discount badges */
+.discount,
+[class*="discount"],
+[class*="off"] {
+  background: rgba(16, 185, 129, 0.2) !important;
+  color: #10B981 !important;
+  padding: 0.25rem 0.5rem !important;
+  border-radius: 6px !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+}
+
+/* 6. COUNTDOWN TIMER - Clean Digital Style */
+/* Style existing countdown elements */
+.countdown,
+.timer,
+[class*="countdown"],
+[class*="timer"] {
+  background: rgba(16, 16, 20, 0.6) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 8px !important;
+  padding: 1rem !important;
+  text-align: center !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+.countdown-timer,
+.timer-display {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Consolas, monospace !important;
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  color: #a855f7 !important;
+}
+
+/* 7. QUANTITY CONTROLS - Modern Input Style */
+/* Style existing quantity section */
+.quantity-controls,
+[class*="quantity"] {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 8px !important;
+  padding: 0.4rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+/* Style existing quantity buttons */
+.quantity-btn,
+.quantity-button,
+button[class*="quantity"]:not([class*="mint"]) {
+  background: rgba(255, 255, 255, 0.15) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 6px !important;
+  width: 32px !important;
+  height: 32px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  font-size: 0.9rem !important;
+}
+
+.quantity-btn:hover,
+.quantity-button:hover,
+button[class*="quantity"]:hover:not([class*="mint"]):not(:disabled) {
+  background: rgba(255, 255, 255, 0.25) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Style existing quantity display */
+.quantity-display,
+[class*="quantity"] span {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 1.25rem !important;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Consolas, monospace !important;
+}
+
+/* 6. GLOW EFFECTS AND PREMIUM ANIMATIONS */
+/* Premium keyframe animations */
+@keyframes subtle-pulse {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.01);
+  }
+}
+
+@keyframes loading-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes success-bounce {
+  0%, 20%, 53%, 80%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  40%, 43% {
+    transform: translate3d(0, -10px, 0);
+  }
+  70% {
+    transform: translate3d(0, -5px, 0);
+  }
+  90% {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 
+      0 0 20px rgba(71, 133, 255, 0.2),
+      0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+  50% {
+    box-shadow: 
+      0 0 30px rgba(71, 133, 255, 0.4),
+      0 12px 40px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Apply glow effects to cards */
+.collection-info-card,
+.phase-interface-card {
+  animation: glow-pulse 4s ease-in-out infinite !important;
+}
+
+/* NFT Image with border and enhanced effects */
+.nft-image,
+img[class*="collection"],
+img[class*="nft"] {
+  border-radius: var(--border-radius-button) !important;
+  width: 100% !important;
+  border: 2px solid rgba(71, 133, 255, 0.2) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+  margin-bottom: 1.5rem !important;
+  transition: var(--transition-smooth) !important;
+}
+
+.nft-image:hover,
+img[class*="collection"]:hover,
+img[class*="nft"]:hover {
+  transform: translateY(-4px) !important;
+  border-color: rgba(71, 133, 255, 0.4) !important;
+  box-shadow: 
+    0 12px 32px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(71, 133, 255, 0.3) !important;
+}
+
+/* Stats section with glassmorphism */
+.stat-item,
+.collection-stat,
+[class*="supply"],
+[class*="minted"],
+[class*="price"]:not(.phase-price):not(.price-display) {
+  margin-bottom: 1rem !important;
+  padding: 1rem !important;
+  background: rgba(30, 32, 64, 0.6) !important;
+  border-radius: var(--border-radius-button) !important;
+  border: 1px solid rgba(71, 133, 255, 0.2) !important;
+  backdrop-filter: blur(10px) !important;
+  transition: var(--transition-smooth) !important;
+}
+
+.stat-item:hover,
+.collection-stat:hover {
+  transform: translateY(-2px) !important;
+  border-color: rgba(71, 133, 255, 0.4) !important;
+  box-shadow: 0 4px 16px rgba(71, 133, 255, 0.2) !important;
+}
+
+/* Layout improvements */
+.main-content,
+.collection-layout,
+.minting-layout {
+  max-width: 1400px !important;
+  margin: 0 auto !important;
+  padding: 2rem !important;
+  display: grid !important;
+  grid-template-columns: 1fr 450px !important;
+  gap: 2rem !important;
+}
+
+/* Loading states */
+.loading {
+  animation: loading-pulse 2s ease-in-out infinite !important;
+}
+
+/* Success states */
+.success-bounce {
+  animation: success-bounce 1.5s !important;
+}
+
+/* Hide ugly sections */
+.bottom-phase-section,
+[class*="bottom"][class*="phase"],
+.phase-summary-bottom {
+  display: none !important;
+}
+
+/* 13. High Contrast Text Fixes */
+.collection-page p,
+.collection-page span:not(.stat-value):not(.stat-label),
+.collection-page div:not(.collection-info-card):not(.phase-interface-card) {
+  color: #2d3748 !important;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8) !important;
+}
+
+.collection-info-card *,
+.phase-interface-card * {
+  color: #2d3748 !important;
+}
+
+.collection-info-card .stat-label,
+.collection-info-card .body-lg {
+  color: #4a5568 !important;
+}
+
+.phase-card-active *,
+.phase-card-upcoming *,
+.phase-card-ended * {
+  color: white !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5) !important;
+}
+
+.text-gray-600,
+.text-gray-700,
+.text-gray-800 {
+  color: #2d3748 !important;
+  font-weight: 600 !important;
+}
+
+/* 7. RESPONSIVE DESIGN WITH MOBILE ADAPTATIONS */
+/* Tablet breakpoint */
+@media (max-width: 1024px) {
+  .main-content,
+  .collection-layout,
+  .minting-layout {
+    grid-template-columns: 1fr !important;
+    padding: 1.5rem !important;
+    gap: 1.5rem !important;
+    max-width: 800px !important;
+  }
+  
+  .collection-info-card,
+  .phase-interface-card {
+    animation: none !important; /* Reduce animations on tablet */
+  }
+}
+
+/* Mobile breakpoint */
+@media (max-width: 768px) {
+  .collection-page,
+  .mint-page,
+  .mint-page-container,
+  .minting-container,
+  .collections-container,
+  body {
+    padding: 1rem !important;
+  }
+  
+  /* Reduce card padding on mobile */
+  .collection-info-card,
+  .collection-card,
+  .phase-interface,
+  .phase-interface-card,
+  .nft-showcase,
+  .nft-showcase-section,
+  .nft-display-card,
+  .nft-card,
+  .collection-info,
+  .phase-container {
+    padding: 16px !important;
+    border-radius: var(--border-radius-button) !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  /* Adjust font sizes for mobile */
+  h1,
+  .collection-title,
+  h1[class*="collection"],
+  h1[class*="relic"] {
+    font-size: 2rem !important;
+    line-height: 1.1 !important;
+  }
+  
+  h2 {
+    font-size: 1.5rem !important;
+  }
+  
+  h3 {
+    font-size: 1.25rem !important;
+  }
+  
+  /* Phase card mobile adaptations */
+  .phase-card-active,
+  .phase-active,
+  [class*="phase-active"],
+  [class*="gtd"][class*="active"],
+  .active-phase {
+    padding: 16px !important;
+  }
+  
+  .phase-card-upcoming,
+  .phase-upcoming,
+  [class*="phase-upcoming"],
+  [class*="fcfs"],
+  .upcoming-phase {
+    padding: 14px !important;
+  }
+  
+  [class*="public"],
+  .phase-card-ended,
+  .phase-ended,
+  [class*="phase-ended"] {
+    padding: 12px !important;
+  }
+  
+  /* Button mobile optimizations */
+  .mint-button,
+  button[class*="mint"]:not([class*="wallet"]),
+  .mint-button-enhanced,
+  .bg-white\/20:not(.quantity-btn):not(.quantity-button) {
+    padding: 14px 24px !important;
+    font-size: 1.125rem !important;
+    border-radius: 10px !important;
+  }
+  
+  .back-button,
+  .back-button-enhanced,
+  button[class*="back"],
+  .secondary-button {
+    padding: 10px 16px !important;
+    font-size: 0.9rem !important;
+  }
+  
+  /* Price display mobile */
+  .price-display,
+  .phase-price,
+  .phase-price-main,
+  [class*="price"] {
+    font-size: 1.25rem !important;
+  }
+  
+  /* Stats mobile layout */
+  .stat-item,
+  .collection-stat {
+    padding: 12px !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .stat-label {
+    font-size: 0.75rem !important;
+  }
+  
+  .stat-value {
+    font-size: 1rem !important;
+  }
+  
+  /* NFT image mobile */
+  .nft-image,
+  img[class*="collection"],
+  img[class*="nft"] {
+    margin-bottom: 1rem !important;
+    border-radius: 10px !important;
+  }
+  
+  /* Disable heavy animations on mobile for performance */
+  .collection-info-card,
+  .phase-interface-card {
+    animation: none !important;
+  }
+  
+  .collection-info-card:hover,
+  .collection-card:hover,
+  .nft-card:hover {
+    transform: translateY(-4px) !important; /* Reduced hover effect */
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+  .collection-page,
+  .mint-page,
+  .mint-page-container,
+  .minting-container {
+    padding: 0.75rem !important;
+  }
+  
+  .main-content,
+  .collection-layout,
+  .minting-layout {
+    gap: 1rem !important;
+    padding: 1rem !important;
+  }
+  
+  h1,
+  .collection-title {
+    font-size: 1.75rem !important;
+  }
+  
+  .mint-button,
+  button[class*="mint"]:not([class*="wallet"]) {
+    padding: 12px 20px !important;
+    font-size: 1rem !important;
+  }
+}
+
+/* 8. ENSURE ALL TEXT HAS ACCESSIBILITY CONTRAST */
+
+/* Fix stat labels and values visibility */
+.stat-label,
+.phase-label,
+.collection-stat label,
+label {
+  color: #4a5568 !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  margin-bottom: 0.25rem !important;
+}
+
+.stat-value,
+.phase-price,
+.price-amount,
+.collection-stat-value {
+  color: #2d3748 !important;
+  font-weight: 700 !important;
+  font-size: 1.25rem !important;
+}
+
+/* Stats section styling */
+.stat-item,
+.collection-stat,
+[class*="supply"],
+[class*="minted"],
+[class*="price"]:not(.phase-price):not(.price-display) {
+  margin-bottom: 1rem !important;
+  padding: 1rem !important;
+  background: rgba(139, 92, 246, 0.05) !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(139, 92, 246, 0.1) !important;
+}
+
+/* Description text high contrast */
+.description,
+.collection-description,
+.description-text,
+p[class*="description"] {
+  color: #ffffff !important;
+  font-size: 1rem !important;
+  line-height: 1.6 !important;
+  margin-top: 1rem !important;
+}
+
+/* Force collection card descriptions to be white */
+.p-6 p.text-white,
+.p-6 p[class*="text-white"],
+div[class*="p-6"] p {
+  color: #ffffff !important;
+}
+
+/* Force price badges to be white */
+.absolute span.text-white,
+span[class*="px-3"][class*="py-1"][class*="text-white"] {
+  color: #ffffff !important;
+}
+
+/* Countdown timer visibility */
+.countdown,
+.timer,
+[class*="countdown"],
+[class*="timer"] {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(139, 92, 246, 0.2) !important;
+  border-radius: 8px !important;
+  padding: 1rem !important;
+  text-align: center !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+.countdown-timer,
+.timer-display {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Consolas, monospace !important;
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  color: #8B5CF6 !important;
+}
+
+/* High contrast overrides for accessibility */
+.text-gray-400,
+.text-gray-500,
+.text-gray-600,
+.text-gray-700,
+.text-gray-800 {
+  color: #4a5568 !important;
+}
+
+/* Ensure specific elements have correct contrast */
+.collection-page .text-white {
+  color: #ffffff !important;
+}
+
+.collection-page .text-black,
+.collection-page .text-gray-900 {
+  color: #2d3748 !important;
+}
+
+/* Override any remaining problematic backgrounds */
+.bg-white,
+.bg-gray-50,
+.bg-gray-100 {
+  background: rgba(255, 255, 255, 0.98) !important;
+  color: #2d3748 !important;
+}
+
+/* Ensure back button has proper styling */
+.back-button-enhanced {
+  background: rgba(255, 255, 255, 0.95) !important;
+  color: #4a5568 !important;
+  border: 1px solid rgba(102, 126, 234, 0.2) !important;
+  border-radius: 12px !important;
+  padding: 0.875rem 1.5rem !important;
+  font-weight: 600 !important;
+  transition: all 0.3s ease !important;
+  backdrop-filter: blur(15px) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+}
+
+.back-button-enhanced:hover {
+  background: rgba(255, 255, 255, 1) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
+  border-color: rgba(102, 126, 234, 0.4) !important;
+}
+
+/*new CSS*/
+
+/* COLLECTION-SPECIFIC PHASE CARD STYLING - New Design */
+/* Common Collection - Green Theme */
+.phase-card-active[data-collection="common"],
+.phase-active[data-collection="common"],
+[data-collection="common"] .phase-card-active,
+[data-collection="common"] .bg-gradient-to-r.from-green-500 {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  border: 1px solid rgba(16, 185, 129, 0.4) !important;
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.2) !important;
+}
+
+/* Rare Collection - Purple Theme */
+.phase-card-active[data-collection="rare"],
+.phase-active[data-collection="rare"],
+[data-collection="rare"] .phase-card-active,
+[data-collection="rare"] .bg-gradient-to-r.from-purple-500 {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%) !important;
+  border: 1px solid rgba(139, 92, 246, 0.4) !important;
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.2) !important;
+}
+
+/* Epic Collection - Pink Theme */
+.phase-card-active[data-collection="epic"],
+.phase-active[data-collection="epic"],
+[data-collection="epic"] .phase-card-active,
+[data-collection="epic"] .bg-gradient-to-r.from-pink-500 {
+  background: linear-gradient(135deg, #ec4899 0%, #db2777 100%) !important;
+  border: 1px solid rgba(236, 72, 153, 0.4) !important;
+  box-shadow: 0 0 15px rgba(236, 72, 153, 0.2) !important;
+}
+
+/* Legendary Collection - Orange Theme */
+.phase-card-active[data-collection="legendary"],
+.phase-active[data-collection="legendary"],
+[data-collection="legendary"] .phase-card-active,
+[data-collection="legendary"] .bg-gradient-to-r.from-orange-500 {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%) !important;
+  border: 1px solid rgba(249, 115, 22, 0.4) !important;
+  box-shadow: 0 0 15px rgba(249, 115, 22, 0.2) !important;
+}
+
+/* Collection-Specific Mint Button Colors */
+/* Common Collection Mint Button */
+[data-collection="common"] .mint-button,
+[data-collection="common"] button[class*="mint"]:not([class*="wallet"]),
+[data-collection="common"] .bg-white\/20:not(.quantity-btn) {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  box-shadow: 0 3px 12px rgba(16, 185, 129, 0.25) !important;
+}
+
+[data-collection="common"] .mint-button:hover,
+[data-collection="common"] button[class*="mint"]:hover:not(:disabled) {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+  box-shadow: 0 5px 16px rgba(16, 185, 129, 0.35) !important;
+}
+
+/* Rare Collection Mint Button */
+[data-collection="rare"] .mint-button,
+[data-collection="rare"] button[class*="mint"]:not([class*="wallet"]),
+[data-collection="rare"] .bg-white\/20:not(.quantity-btn) {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%) !important;
+  box-shadow: 0 3px 12px rgba(139, 92, 246, 0.25) !important;
+}
+
+[data-collection="rare"] .mint-button:hover,
+[data-collection="rare"] button[class*="mint"]:hover:not(:disabled) {
+  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%) !important;
+  box-shadow: 0 5px 16px rgba(139, 92, 246, 0.35) !important;
+}
+
+/* Epic Collection Mint Button */
+[data-collection="epic"] .mint-button,
+[data-collection="epic"] button[class*="mint"]:not([class*="wallet"]),
+[data-collection="epic"] .bg-white\/20:not(.quantity-btn) {
+  background: linear-gradient(135deg, #ec4899 0%, #db2777 100%) !important;
+  box-shadow: 0 3px 12px rgba(236, 72, 153, 0.25) !important;
+}
+
+[data-collection="epic"] .mint-button:hover,
+[data-collection="epic"] button[class*="mint"]:hover:not(:disabled) {
+  background: linear-gradient(135deg, #db2777 0%, #be185d 100%) !important;
+  box-shadow: 0 5px 16px rgba(236, 72, 153, 0.35) !important;
+}
+
+/* Legendary Collection Mint Button */
+[data-collection="legendary"] .mint-button,
+[data-collection="legendary"] button[class*="mint"]:not([class*="wallet"]),
+[data-collection="legendary"] .bg-white\/20:not(.quantity-btn) {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%) !important;
+  box-shadow: 0 3px 12px rgba(249, 115, 22, 0.25) !important;
+}
+
+[data-collection="legendary"] .mint-button:hover,
+[data-collection="legendary"] button[class*="mint"]:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%) !important;
+  box-shadow: 0 5px 16px rgba(249, 115, 22, 0.35) !important;
+}
+
+/* HERO BANNER IMAGE FIXES - Complete image display without cropping */
+.hero-image-container {
+  width: 100% !important;
+  max-width: 240px !important;
+  min-height: 600px !important;
+  height: 600px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  background: none !important;
+  border: none !important;
+  overflow: hidden !important;
+  position: relative !important;
+  display: block !important;
+  border-radius: 16px !important;
+}
+
+.hero-banner-image {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 600px !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 0 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3) !important;
+  background: transparent !important;
+  border: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+  transition: transform 0.3s ease !important;
+}
+
+.hero-banner-image:hover {
+  transform: translateY(-4px) scale(1.02) !important;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Remove any blue borders or gradients from hero image area */
+.hero-image-container::before,
+.hero-image-container::after,
+.hero-banner-image::before,
+.hero-banner-image::after {
+  display: none !important;
+}
+
+/* Ensure no background gradients interfere with image */
+.hero-image-container .absolute,
+.hero-image-container div[class*="absolute"],
+.hero-image-container div[class*="gradient"] {
+  display: none !important;
+}
+
+/* Mobile responsive fixes for hero banner */
+@media (max-width: 768px) {
+  .hero-image-container {
+    max-width: 100% !important;
+    min-height: 500px !important;
+    padding: 0 1rem !important;
+  }
+  
+  .hero-banner-image {
+    min-height: 500px !important;
+    border-radius: 12px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-image-container {
+    min-height: 400px !important;
+    padding: 0 0.5rem !important;
+  }
+  
+  .hero-banner-image {
+    min-height: 400px !important;
+    border-radius: 8px !important;
+  }
+}

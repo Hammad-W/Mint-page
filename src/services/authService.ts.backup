@@ -1,0 +1,137 @@
+// Integrated Authentication Service for Frontend + Backend
+import { apiClient } from './apiClient';
+
+export interface AuthState {
+  isAuthenticated: boolean;
+  token: string | null;
+  role: string | null;
+  expiresAt: number | null;
+}
+
+class AuthService {
+  private static instance: AuthService;
+  private authState: AuthState = {
+    isAuthenticated: false,
+    token: null,
+    role: null,
+    expiresAt: null
+  };
+
+  private constructor() {
+    this.loadStoredAuth();
+  }
+
+  public static getInstance(): AuthService {
+    if (!AuthService.instance) {
+      AuthService.instance = new AuthService();
+    }
+    return AuthService.instance;
+  }
+
+  // Load authentication from localStorage
+  private loadStoredAuth(): void {
+    const stored = localStorage.getItem('admin_auth');
+    if (stored) {
+      try {
+        const parsed = JSON.parse(stored);
+        if (parsed.expiresAt && Date.now() < parsed.expiresAt) {
+          this.authState = parsed;
+          apiClient.setToken(parsed.token);
+        } else {
+          this.clearAuth();
+        }
+      } catch (error) {
+        console.error('Failed to load stored auth:', error);
+        this.clearAuth();
+      }
+    }
+  }
+
+  // Save authentication to localStorage
+  private saveAuth(): void {
+    localStorage.setItem('admin_auth', JSON.stringify(this.authState));
+  }
+
+  // Clear authentication
+  private clearAuth(): void {
+    this.authState = {
+      isAuthenticated: false,
+      token: null,
+      role: null,
+      expiresAt: null
+    };
+    localStorage.removeItem('admin_auth');
+    apiClient.removeToken();
+  }
+
+  // Login with backend password
+  public async login(password: string): Promise<{ success: boolean; error?: string }> {
+    try {
+      console.log('🔐 Attempting admin login...');
+      
+      const response = await apiClient.login(password);
+      
+      if (response.success && response.data?.token) {
+        const expiresAt = Date.now() + (7 * 24 * 60 * 60 * 1000); // 7 days
+        
+        this.authState = {
+          isAuthenticated: true,
+          token: response.data.token,
+          role: response.data.role,
+          expiresAt
+        };
+        
+        this.saveAuth();
+        console.log('✅ Admin login successful');
+        
+        return { success: true };
+      } else {
+        console.error('❌ Login failed:', response.error);
+        return { success: false, error: response.error || 'Login failed' };
+      }
+    } catch (error) {
+      console.error('💥 Login error:', error);
+      return { success: false, error: 'Network error or server unavailable' };
+    }
+  }
+
+  // Logout
+  public logout(): void {
+    console.log('🚪 Admin logout');
+    this.clearAuth();
+  }
+
+  // Check if authenticated
+  public isAuthenticated(): boolean {
+    if (!this.authState.isAuthenticated || !this.authState.expiresAt) {
+      return false;
+    }
+    
+    if (Date.now() > this.authState.expiresAt) {
+      this.clearAuth();
+      return false;
+    }
+    
+    return true;
+  }
+
+  // Get current auth state
+  public getAuthState(): AuthState {
+    return { ...this.authState };
+  }
+
+  // Verify token with backend
+  public async verifyToken(): Promise<boolean> {
+    if (!this.authState.token) return false;
+    
+    try {
+      const response = await apiClient.verifyToken();
+      return response.success && (response.data?.valid === true);
+    } catch (error) {
+      console.error('Token verification failed:', error);
+      return false;
+    }
+  }
+}
+
+export const authService = AuthService.getInstance();

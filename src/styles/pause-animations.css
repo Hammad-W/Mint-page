@@ -1,0 +1,204 @@
+/* src/styles/pause-animations.css - Professional Pause State Animations */
+
+/* Pulse animation for pause overlays */
+@keyframes pausePulse {
+  0%, 100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Gradient animation for pause indicators */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Floating animation for pause icons */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Emergency flash animation */
+@keyframes emergencyFlash {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(239, 68, 68, 0.8);
+  }
+}
+
+/* Maintenance spin animation */
+@keyframes maintenanceSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Pause overlay styles */
+.pause-overlay {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.pause-overlay-emergency {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.9), rgba(220, 38, 38, 0.9));
+  animation: emergencyFlash 2s ease-in-out infinite;
+}
+
+.pause-overlay-maintenance {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.9), rgba(37, 99, 235, 0.9));
+}
+
+.pause-overlay-admin {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.9), rgba(217, 119, 6, 0.9));
+}
+
+.pause-overlay-phase {
+  background: linear-gradient(135deg, rgba(107, 114, 128, 0.9), rgba(75, 85, 99, 0.9));
+}
+
+/* Pause icon animations */
+.pause-icon {
+  animation: float 3s ease-in-out infinite;
+}
+
+.pause-icon-emergency {
+  animation: pausePulse 1s ease-in-out infinite;
+  color: #ef4444;
+}
+
+.pause-icon-maintenance {
+  animation: maintenanceSpin 3s linear infinite;
+  color: #3b82f6;
+}
+
+.pause-icon-admin {
+  animation: pausePulse 2s ease-in-out infinite;
+  color: #f59e0b;
+}
+
+/* Animated background patterns */
+.pause-pattern {
+  background: linear-gradient(45deg, rgba(255,255,255,0.1) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.1) 75%);
+  background-size: 20px 20px;
+  animation: patternMove 20s linear infinite;
+}
+
+@keyframes patternMove {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 20px 20px;
+  }
+}
+
+/* Notification button styles */
+.notification-button {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease infinite;
+  transition: all 0.3s ease;
+}
+
+.notification-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+}
+
+.notification-set {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(22, 163, 74, 0.2));
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  animation: pausePulse 3s ease-in-out infinite;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .pause-overlay {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  
+  .pause-icon {
+    animation: float 2s ease-in-out infinite;
+  }
+  
+  .notification-button {
+    animation: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .pause-pattern {
+    background-size: 15px 15px;
+  }
+  
+  @keyframes patternMove {
+    0% {
+      background-position: 0 0;
+    }
+    100% {
+      background-position: 15px 15px;
+    }
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .pause-overlay-emergency {
+    background: rgba(139, 0, 0, 0.95);
+  }
+  
+  .pause-overlay-maintenance {
+    background: rgba(0, 0, 139, 0.95);
+  }
+  
+  .pause-overlay-admin {
+    background: rgba(139, 69, 0, 0.95);
+  }
+  
+  .pause-overlay-phase {
+    background: rgba(50, 50, 50, 0.95);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .pause-icon,
+  .notification-button,
+  .pause-overlay-emergency,
+  .pause-pattern {
+    animation: none;
+  }
+}
+
+/* Dark mode optimizations */
+@media (prefers-color-scheme: dark) {
+  .pause-overlay {
+    backdrop-filter: blur(10px);
+  }
+  
+  .notification-set {
+    background: rgba(34, 197, 94, 0.15);
+    border-color: rgba(34, 197, 94, 0.3);
+  }
+}

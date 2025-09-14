@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug API Call</title>
+    <style>body { font-family: Arial, sans-serif; margin: 20px; }</style>
+</head>
+<body>
+    <h1>Debug API Call</h1>
+    <button onclick="testDirectAPI()">Test Direct API</button>
+    <button onclick="testThroughApiClient()">Test Through ApiClient</button>
+    <div id="results"></div>
+
+    <script>
+        function log(message) {
+            document.getElementById('results').innerHTML += '<div>' + message + '</div>';
+        }
+
+        async function testDirectAPI() {
+            log('Testing direct API call...');
+            try {
+                const response = await fetch('http://localhost:5001/api/phase-fix/reset-phase/rare', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                const result = await response.json();
+                log('Direct API SUCCESS: ' + JSON.stringify(result));
+            } catch (error) {
+                log('Direct API ERROR: ' + error.message);
+            }
+        }
+
+        async function testThroughApiClient() {
+            log('Testing through ApiClient...');
+            
+            // Simulate the ApiClient request method
+            const baseUrl = 'http://localhost:5001/api';
+            const endpoint = '/phase-fix/reset-phase/rare';
+            const url = baseUrl + endpoint;
+            
+            log('Constructed URL: ' + url);
+            
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                
+                log('Response status: ' + response.status);
+                
+                const result = await response.json();
+                log('ApiClient SUCCESS: ' + JSON.stringify(result));
+            } catch (error) {
+                log('ApiClient ERROR: ' + error.message);
+            }
+        }
+    </script>
+</body>
+</html>
